@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>更正預覽</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="utility-inner page-width">
+      <span>HRM 人事薪資管理系統</span>
+      <span>後台作業</span>
+    </div>
+  </div>
+  <header class="system-header">
+    <div class="header-inner page-width">
+      <div>
+        <div class="system-name">FemasHR</div>
+        <div class="system-subtitle">加班薪資作業</div>
+      </div>
+      <div>2.7.20</div>
+    </div>
+  </header>
+  <nav class="main-nav">
+    <div class="nav-inner page-width">
+      <a href="index.html" class="is-active">加班薪資</a>
+      <a href="monthly.html">月結報表</a>
+    </div>
+  </nav>
+
+  <main class="workspace page-width">
+    <section class="panel">
+      <h2>更正預覽</h2>
+      <div id="banner" class="banner">以下差異尚未永久生效，請確認後再送出。</div>
+      <p class="meta">遠峰零售 C023　／　A02301 陳家豪　／　工作日 2026-08-08（僅本筆）</p>
+
+      <table class="data">
+        <tr>
+          <th>項目</th>
+          <th>修改前</th>
+          <th>修改後</th>
+        </tr>
+        <tr>
+          <th>加班結束</th>
+          <td class="before">19:25</td>
+          <td class="after">19:50</td>
+        </tr>
+        <tr>
+          <th>員工時薪</th>
+          <td class="before">每小時 240 元</td>
+          <td class="after">每小時 260 元</td>
+        </tr>
+        <tr>
+          <th>計薪單位</th>
+          <td class="before">30 分鐘</td>
+          <td class="after">15 分鐘</td>
+        </tr>
+        <tr>
+          <th>未滿單位處理</th>
+          <td class="before">四捨五入</td>
+          <td class="after">向下捨去</td>
+        </tr>
+        <tr>
+          <th>計薪方式生效日</th>
+          <td class="before">2000-01-01</td>
+          <td class="after">2026-08-01</td>
+        </tr>
+        <tr>
+          <th>更正原因</th>
+          <td class="before">—</td>
+          <td class="after">客戶補登正確下班時間並調整 8 月計薪資料</td>
+        </tr>
+        <tr>
+          <th>計薪分鐘</th>
+          <td class="before">90</td>
+          <td class="after">105</td>
+        </tr>
+        <tr>
+          <th>加班費</th>
+          <td class="before">480 元</td>
+          <td class="after">607 元</td>
+        </tr>
+      </table>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html?toast=confirmed">確認變更</a>
+        <a class="btn" href="edit.html">返回修改</a>
+        <a class="btn btn-danger" href="index.html?toast=cancelled">中止更正</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const banner = document.getElementById("banner");
+    if (params.get("conflict") === "1") {
+      banner.textContent = "原加班資料已變更，請返回重新預覽。";
+      banner.className = "banner err";
+    }
+  </script>
+</body>
+</html>

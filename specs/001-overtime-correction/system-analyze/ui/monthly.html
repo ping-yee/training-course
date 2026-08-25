@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>加班月結報表</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="utility-inner page-width">
+      <span>HRM 人事薪資管理系統</span>
+      <span>後台作業</span>
+    </div>
+  </div>
+  <header class="system-header">
+    <div class="header-inner page-width">
+      <div>
+        <div class="system-name">FemasHR</div>
+        <div class="system-subtitle">加班薪資作業</div>
+      </div>
+      <div>2.7.20</div>
+    </div>
+  </header>
+  <nav class="main-nav">
+    <div class="nav-inner page-width">
+      <a href="index.html">加班薪資</a>
+      <a href="monthly.html" class="is-active">月結報表</a>
+    </div>
+  </nav>
+
+  <main class="workspace page-width">
+    <section class="panel">
+      <h2>加班月結報表</h2>
+      <p class="hint">選擇月份後查詢即可看到已生效的更正結果，無需另外重新產生。</p>
+      <form class="form-grid" onsubmit="return false;">
+        <label for="month">月份</label>
+        <input id="month" name="month" value="2026-08" />
+        <div></div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" id="queryBtn">查詢</button>
+          <a class="btn" href="index.html">返回明細</a>
+        </div>
+      </form>
+
+      <div id="result">
+        <table class="data" id="resultTable">
+          <tr>
+            <th>員工</th>
+            <th>工作日</th>
+            <th>原始分鐘</th>
+            <th>計薪分鐘</th>
+            <th>加班費</th>
+          </tr>
+          <tr>
+            <td>A02301 陳家豪</td>
+            <td>2026-08-08</td>
+            <td>110</td>
+            <td>105</td>
+            <td>607 元</td>
+          </tr>
+        </table>
+        <p class="empty hidden" id="emptyCopy">此月份沒有加班資料。</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const table = document.getElementById("resultTable");
+    const emptyCopy = document.getElementById("emptyCopy");
+    if (params.get("empty") === "1") {
+      table.classList.add("hidden");
+      table.style.display = "none";
+      emptyCopy.classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>

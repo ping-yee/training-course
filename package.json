@@ -1,0 +1,12 @@
+{
+  "name": "femas-hrm-legacy-e2e",
+  "private": true,
+  "scripts": {
+    "test:e2e:smoke": "playwright test e2e/tests/smoke",
+    "test:e2e:frontend": "playwright test e2e/tests/scenarios",
+    "test:e2e:integration": "playwright test e2e/tests/system"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>更正加班／計薪</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="utility-inner page-width">
+      <span>HRM 人事薪資管理系統</span>
+      <span>後台作業</span>
+    </div>
+  </div>
+  <header class="system-header">
+    <div class="header-inner page-width">
+      <div>
+        <div class="system-name">FemasHR</div>
+        <div class="system-subtitle">加班薪資作業</div>
+      </div>
+      <div>2.7.20</div>
+    </div>
+  </header>
+  <nav class="main-nav">
+    <div class="nav-inner page-width">
+      <a href="index.html" class="is-active">加班薪資</a>
+      <a href="monthly.html">月結報表</a>
+    </div>
+  </nav>
+
+  <main class="workspace page-width">
+    <section class="panel">
+      <h2>更正加班／計薪</h2>
+      <div id="banner" class="banner">請調整需要更正的欄位。送出預覽前不會永久生效。</div>
+      <p class="meta">遠峰零售 C023　／　A02301 陳家豪　／　工作日 2026-08-08</p>
+
+      <form class="form-grid" action="preview.html" method="get">
+        <label>客戶</label>
+        <div class="readonly">遠峰零售 C023</div>
+        <label>員工</label>
+        <div class="readonly">A02301 陳家豪</div>
+        <label>工作日</label>
+        <div class="readonly">2026-08-08</div>
+
+        <label for="started_at">加班開始</label>
+        <input id="started_at" name="started_at" value="18:00" />
+        <label for="ended_at">加班結束</label>
+        <input id="ended_at" name="ended_at" value="19:50" />
+        <label for="break_minutes">休息扣除（分鐘）</label>
+        <input id="break_minutes" name="break_minutes" type="number" min="0" value="0" />
+        <label for="hourly_rate">員工時薪</label>
+        <input id="hourly_rate" name="hourly_rate" type="number" min="0" value="260" />
+        <label for="billing_unit_minutes">計薪單位（分鐘）</label>
+        <input id="billing_unit_minutes" name="billing_unit_minutes" type="number" min="1" value="15" />
+        <label for="remainder_policy">未滿單位處理</label>
+        <select id="remainder_policy" name="remainder_policy">
+          <option value="floor" selected>向下捨去</option>
+          <option value="half_up">四捨五入</option>
+          <option value="ceil">直接進位</option>
+        </select>
+        <label for="effective_from">計薪方式生效日</label>
+        <input id="effective_from" name="effective_from" type="date" value="2026-08-01" />
+        <label for="reason">更正原因</label>
+        <textarea id="reason" name="reason">客戶補登正確下班時間並調整 8 月計薪資料</textarea>
+
+        <div></div>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">預覽差異</button>
+          <a class="btn" href="index.html">取消</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const banner = document.getElementById("banner");
+    if (params.get("invalid") === "1") {
+      banner.textContent = "請修正標示的欄位後再預覽。";
+      banner.className = "banner err";
+    }
+  </script>
+</body>
+</html>

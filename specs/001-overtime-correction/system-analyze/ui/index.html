@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>加班薪資明細</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="utility-inner page-width">
+      <span>HRM 人事薪資管理系統</span>
+      <span>後台作業</span>
+    </div>
+  </div>
+  <header class="system-header">
+    <div class="header-inner page-width">
+      <div>
+        <div class="system-name">FemasHR</div>
+        <div class="system-subtitle">加班薪資作業</div>
+      </div>
+      <div>2.7.20</div>
+    </div>
+  </header>
+  <nav class="main-nav">
+    <div class="nav-inner page-width">
+      <a href="index.html" class="is-active">加班薪資</a>
+      <a href="monthly.html">月結報表</a>
+    </div>
+  </nav>
+
+  <main class="workspace page-width">
+    <section class="panel">
+      <h2>加班薪資明細</h2>
+      <div id="banner" class="banner hidden"></div>
+      <p class="meta">遠峰零售 C023　／　A02301 陳家豪　／　工作日 2026-08-08</p>
+      <table class="data">
+        <tr><th>加班開始</th><td>18:00</td></tr>
+        <tr><th>加班結束</th><td>19:25</td></tr>
+        <tr><th>休息扣除</th><td>0 分鐘</td></tr>
+        <tr><th>員工時薪</th><td>每小時 240 元</td></tr>
+        <tr><th>計薪單位</th><td>30 分鐘</td></tr>
+        <tr><th>未滿單位處理</th><td>四捨五入</td></tr>
+        <tr><th>原始分鐘</th><td>85</td></tr>
+        <tr><th>計薪分鐘</th><td>90</td></tr>
+        <tr><th>加班費</th><td>480 元</td></tr>
+      </table>
+      <div class="actions">
+        <a class="btn btn-primary" href="edit.html">更正加班／計薪</a>
+        <a class="btn" href="monthly.html">查看月結報表</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const banner = document.getElementById("banner");
+    if (params.get("toast") === "confirmed") {
+      banner.textContent = "更正已生效";
+      banner.className = "banner ok";
+    } else if (params.get("toast") === "cancelled") {
+      banner.textContent = "已取消本次更正，資料未變更";
+      banner.className = "banner";
+    }
+  </script>
+</body>
+</html>
