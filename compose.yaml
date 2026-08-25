@@ -1,0 +1,46 @@
+name: fengxing-hrm-legacy
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: legacy_hrm
+      MYSQL_USER: legacy_hrm
+      MYSQL_PASSWORD: legacy_hrm_dev
+      MYSQL_ROOT_PASSWORD: root_dev_only
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./app/config/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./app/config/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  legacy-web:
+    build:
+      context: .
+    volumes:
+      - ./app:/var/www/html/app
+      - ./tests:/var/www/html/tests
+    ports:
+      - "${LEGACY_HTTP_PORT:-8088}:80"
+    environment:
+      APP_ENV: development
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: legacy_hrm
+      DB_USERNAME: legacy_hrm
+      DB_PASSWORD: legacy_hrm_dev
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "$$body = @file_get_contents('http://127.0.0.1/health'); exit($$body === 'ok' ? 0 : 1);"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  mysql-data:
